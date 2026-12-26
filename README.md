@@ -33,7 +33,7 @@ Designed specifically for self-hosted Fluxer instances and Flatpak Obsidian setu
 | `CHANNEL_ID`   | Yes      | ID of the private #inbox channel to sync from.                                 |
 | `VAULT_PATH`   | Yes      | Absolute path to your Obsidian vault folder.                                   |
 | `INBOX_FILE`   | No       | File inside the vault where messages are saved (default: `Inbox.md`).          |
-| `LOGS_ENABLED` | No       | Enable verbose logging. Accepts only `"true"` or `"false"` (default: `false`). |
+| `LOGS_ENABLED` | No       | Enable verbose logging (`"true"` / `"false"`, default: `false`).               |
 
 ##  Usage
 
