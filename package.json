@@ -4,7 +4,7 @@
   "description": "Syncs Fluxer inbox messages to an Obsidian vault and deletes them from Fluxer.",
   "main": "main.js",
   "scripts": {
-    "start": "node fluxer-sync.js"
+    "start": "node main.js"
   },
   "author": "gleb-28",
   "license": "ISC",
