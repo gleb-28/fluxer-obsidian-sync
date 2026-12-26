@@ -12,9 +12,14 @@ const fs = require('fs');
 const path = require('path');
 
 // --- Simple Logger ---
-// Enabled via the LOGS_ENABLED environment variable (e.g. LOGS_ENABLED=true in .env)
+// Enabled via the LOGS_ENABLED environment variable (accepts only "true" or "false"; default: false)
 const logger = (() => {
-  const enabled = /^(1|true|yes|on)$/i.test(process.env.LOGS_ENABLED || '');
+  const raw = (process.env.LOGS_ENABLED || 'false').trim().toLowerCase();
+  if (raw !== 'true' && raw !== 'false') {
+    console.error(`❌ Invalid value for LOGS_ENABLED: "${process.env.LOGS_ENABLED}". Accepts only "true" or "false".`);
+    process.exit(1);
+  }
+  const enabled = raw === 'true';
   const timestamp = () => new Date().toISOString();
   const write = (stream, level, args) => {
     if (!enabled) return;
