@@ -14,7 +14,7 @@ const path = require('path');
 // --- Simple Logger ---
 // Enabled via the LOGS_ENABLED environment variable (default: false)
 const logger = (() => {
-  const enabled = (process.env.LOGS_ENABLED || 'false').trim().toLowerCase() === 'true';
+  const enabled = process.env.LOGS_ENABLED === 'true';
   const timestamp = () => new Date().toISOString();
   const write = (stream, level, args) => {
     if (!enabled) return;
