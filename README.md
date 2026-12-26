@@ -6,15 +6,14 @@ Designed specifically for self-hosted Fluxer instances and Flatpak Obsidian setu
 
 ## Prerequisites
 
-- **Node.js** v22.23.24 or higher (as specified in `package.json` `engines`). The script is completely dependency-free: it uses only built-in Node.js modules, including the native `.env` loader (`process.loadEnvFile`) and native `fetch`. No `npm install` needed.
+- **Node.js** v22.23.24 or higher.
 - A **Fluxer Bot** with a valid token and `Manage Messages` permissions in the target channel.
 - An **Obsidian Vault** (local or Flatpak).
 
 ## Installation
 
 1. Clone or download this repository to your computer.
-2. That's it — the script has zero dependencies, so there is nothing to install.
-3. Create a .env file in the root directory (copy from .env.example if available) and fill in your details: 
+2. Create a .env file in the root directory (copy from .env.example if available) and fill in your details: 
 
    ```env
    FLUXER_URL=http://192.168.1.50:3000/api/v1 

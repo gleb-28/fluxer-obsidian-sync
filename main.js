@@ -1,4 +1,4 @@
-// Load environment variables using Node's native .env support (no dependencies)
+// Load environment variables
 const { loadEnvFile } = require('node:process');
 try {
   loadEnvFile(require('path').join(__dirname, '.env'));
