@@ -6,7 +6,7 @@ Designed specifically for self-hosted Fluxer instances and Flatpak Obsidian setu
 
 ## Prerequisites
 
-- **Node.js** v18.0.0 or higher (required for native `fetch` support).
+- **Node.js** v22.23.24 or higher (as specified in `package.json` `engines`; native `fetch` support is also required).
 - A **Fluxer Bot** with a valid token and `Manage Messages` permissions in the target channel.
 - An **Obsidian Vault** (local or Flatpak).
 
@@ -45,11 +45,5 @@ Simply run the script from the terminal:
 ## Troubleshooting
    
 - **`ERR_CERT_AUTHORITY_INVALID`**: The script has `NODE_TLS_REJECT_UNAUTHORIZED = '0'` built-in to bypass self-signed certificate errors for local Fluxer instances.
-- **`Missing required environment variables`**: Ensure your `.env` file is in the same folder as `fluxer-sync.js` and contains all 4 required variables.
+- **`Missing required environment variables`**: Ensure your `.env` file is in the same folder as `main.js` and contains all 4 required variables (`FLUXER_URL`, `FLUXER_TOKEN`, `CHANNEL_ID`, `VAULT_PATH`).
 - **Messages sync but don't delete**: Ensure your Fluxer Bot has the **Manage Messages** permission enabled in the Server Roles settings.
-   
-### How to use this now:
-
-1. Replace your files with the code above.
-2. Run `npm install` one last time to ensure `dotenv` is saved in your `node_modules`.
-3. Run `npm start` to test it. It will now give you a clear error if your `.env` is missing, and the dates will look much cleaner in your Obsidian file!
