@@ -21,7 +21,19 @@ Designed specifically for self-hosted Fluxer instances and Flatpak Obsidian setu
    CHANNEL_ID=YOUR_INBOX_CHANNEL_ID
    VAULT_PATH=/home/yourusername/YourVaultName
    INBOX_FILE=Inbox/Fluxer_Inbox.md
+   LOGS_ENABLED=false
    ```
+
+## Environment Variables
+
+| Variable       | Required | Description                                                                    |
+|----------------|----------|--------------------------------------------------------------------------------|
+| `FLUXER_URL`   | Yes      | Base URL of your Fluxer instance API (e.g. `http://host:3000/api/v1`).         |
+| `FLUXER_TOKEN` | Yes      | Secret token for your Fluxer bot.                                              |
+| `CHANNEL_ID`   | Yes      | ID of the private #inbox channel to sync from.                                 |
+| `VAULT_PATH`   | Yes      | Absolute path to your Obsidian vault folder.                                   |
+| `INBOX_FILE`   | No       | File inside the vault where messages are saved (default: `Inbox.md`).          |
+| `LOGS_ENABLED` | No       | Enable verbose logging (`"true"` / `"false"`, default: `false`).               |
 
 ##  Usage
 

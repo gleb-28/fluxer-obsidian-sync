@@ -1,6 +1,5 @@
 .env
-
-node_modules/
-package-lock.json
-
+.env.local
+.env.*.local
 .vscode/
+.idea/
