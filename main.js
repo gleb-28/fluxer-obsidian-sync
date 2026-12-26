@@ -1,4 +1,11 @@
-require('dotenv').config({ path: require('path').join(__dirname, '.env') });
+// Load environment variables using Node's native .env support (no dependencies)
+const { loadEnvFile } = require('node:process');
+try {
+  loadEnvFile(require('path').join(__dirname, '.env'));
+} catch (e) {
+  if (e.code !== 'ENOENT') throw e; // no .env file is fine; env vars may come from the shell
+}
+
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
 const fs = require('fs');

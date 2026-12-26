@@ -1,24 +1,19 @@
 # Fluxer to Obsidian Inbox Sync
 
-A lightweight Node.js script that fetches messages from a private Fluxer channel (your "Inbox"), writes them to a Markdown file in your Obsidian vault, and deletes them from Fluxer. 
+A lightweight, dependency-free Node.js script that fetches messages from a private Fluxer channel (your "Inbox"), writes them to a Markdown file in your Obsidian vault, and deletes them from Fluxer. 
 
 Designed specifically for self-hosted Fluxer instances and Flatpak Obsidian setups.
 
 ## Prerequisites
 
-- **Node.js** v22.23.24 or higher (as specified in `package.json` `engines`; native `fetch` support is also required).
+- **Node.js** v22.23.24 or higher (as specified in `package.json` `engines`). The script is completely dependency-free: it uses only built-in Node.js modules, including the native `.env` loader (`process.loadEnvFile`) and native `fetch`. No `npm install` needed.
 - A **Fluxer Bot** with a valid token and `Manage Messages` permissions in the target channel.
 - An **Obsidian Vault** (local or Flatpak).
 
 ## Installation
 
 1. Clone or download this repository to your computer.
-2. Open a terminal in the project folder and install dependencies:
-   
-   ```bash
-   npm install
-   ```
-
+2. That's it — the script has zero dependencies, so there is nothing to install.
 3. Create a .env file in the root directory (copy from .env.example if available) and fill in your details: 
 
    ```env
