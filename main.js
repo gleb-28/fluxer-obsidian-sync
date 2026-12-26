@@ -11,6 +11,23 @@ process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 const fs = require('fs');
 const path = require('path');
 
+// --- Simple Logger ---
+// Enabled via the LOGS_ENABLED environment variable (e.g. LOGS_ENABLED=true in .env)
+const logger = (() => {
+  const enabled = /^(1|true|yes|on)$/i.test(process.env.LOGS_ENABLED || '');
+  const timestamp = () => new Date().toISOString();
+  const write = (stream, level, args) => {
+    if (!enabled) return;
+    stream(`[${timestamp()}] [${level}]`, ...args);
+  };
+  return {
+    enabled,
+    info: (...args) => write(console.log, 'INFO', args),
+    warn: (...args) => write(console.warn, 'WARN', args),
+    error: (...args) => write(console.error, 'ERROR', args),
+  };
+})();
+
 // --- Configuration & Validation ---
 const config = {
   fluxerUrl: process.env.FLUXER_URL,
@@ -44,11 +61,11 @@ async function sync() {
     const userMessages = messages.filter(msg => !msg.author.bot);
 
     if (userMessages.length === 0) {
-      console.log('✅ Fluxer Inbox is empty.');
+      logger.info('✅ Fluxer Inbox is empty.');
       return;
     }
 
-    console.log(`\n📥 Found ${userMessages.length} new messages.`);
+    logger.info(`\n📥 Found ${userMessages.length} new messages.`);
 
     let newContent = '';
     for (const msg of userMessages.reverse()) {
@@ -61,9 +78,9 @@ async function sync() {
     
     // Prepend new messages to the top of the file
     fs.writeFileSync(filePath, newContent + existingContent);
-    console.log(`✅ Wrote to ${filePath}`);
+    logger.info(`✅ Wrote to ${filePath}`);
 
-    console.log('🗑️ Deleting messages from Fluxer...');
+    logger.info('🗑️ Deleting messages from Fluxer...');
     for (const msg of userMessages) {
       const deleteRes = await fetch(`${config.fluxerUrl}/channels/${config.channelId}/messages/${msg.id}`, {
         method: 'DELETE',
@@ -72,15 +89,15 @@ async function sync() {
       
       if (deleteRes.ok) {
         const snippet = msg.content.length > 30 ? msg.content.substring(0, 30) + '...' : msg.content;
-        console.log(`   🗑️ Deleted: "${snippet}"`);
+        logger.info(`   🗑️ Deleted: "${snippet}"`);
       } else {
-        console.error(`   ❌ Failed to delete ${msg.id}: HTTP ${deleteRes.status}`);
+        logger.error(`   ❌ Failed to delete ${msg.id}: HTTP ${deleteRes.status}`);
       }
     }
-    console.log('✨ Sync complete.\n');
+    logger.info('✨ Sync complete.\n');
 
   } catch (error) {
-    console.error('❌ Sync failed:', error.message);
+    logger.error('❌ Sync failed:', error.message);
   }
 }
 
